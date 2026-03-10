@@ -1,0 +1,30 @@
+import random
+
+# por fermat, n é primo se, para todo a (1 < a < n):
+# a ^ (n - 1) = 1 (mod n)
+
+def teste(n, k):
+   if n <= 1:
+      print("numero não é primo")
+      return False
+   if n <=3:
+      print("numero é primo")
+      return True
+   if n % 2 == 0:
+      print("numero não é primo")
+      return False
+
+   for _ in range(k):
+      a = random.randint(2, n - 2)
+	
+      if pow(a, n - 1, n) != 1:
+         print("o numero não é primo")
+         return False
+   
+   print("possivelmente o numero é primo")
+   return True
+
+n = int(input())	
+k = int(input())
+
+teste(n, k)
